@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="http://xmlns.jcp.org/jsf/html"
+                xmlns:f="http://xmlns.jcp.org/jsf/core"
+                xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+                xmlns:p="http://primefaces.org/ui"
+                template="/WEB-INF/templates/layout.xhtml">
+
+    <ui:define name="title">Update User</ui:define>
+
+    <ui:define name="content">
+        <div class="card" style="max-width: 600px; margin: 20px auto;">
+            <h2>Update User</h2>
+            <h:outputText value="#{flash.confirmationMessage}" styleClass="alert alert-success"
+                          rendered="#{not empty flash.confirmationMessage}" style="display:block;margin-bottom:16px;" />
+            <h:form>
+                <div class="form-group">
+                    <label>User ID</label>
+                    <h:inputText value="#{updateUserBean.id}" readonly="true" styleClass="form-control" />
+                </div>
+                <div class="form-group">
+                    <label>Name</label>
+                    <h:inputText value="#{updateUserBean.name}" required="true"
+                                 requiredMessage="Name must be provided!" styleClass="form-control" />
+                </div>
+                <div class="form-group">
+                    <label>Surname</label>
+                    <h:inputText value="#{updateUserBean.surname}" required="true"
+                                 requiredMessage="Surname must be provided!" styleClass="form-control" />
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <h:inputText value="#{updateUserBean.email}" required="true"
+                                 requiredMessage="Email must be provided!" styleClass="form-control" />
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <h:inputSecret value="#{updateUserBean.password}" required="true"
+                                   requiredMessage="Password must be provided!" styleClass="form-control" />
+                </div>
+                <div class="form-group">
+                    <label>User Type</label>
+                    <h:selectOneMenu value="#{updateUserBean.type}" required="true"
+                                     requiredMessage="User Type must be provided!" styleClass="form-control">
+                        <f:selectItem itemValue="admin" itemLabel="Admin" />
+                        <f:selectItem itemValue="standard" itemLabel="Standard" />
+                    </h:selectOneMenu>
+                </div>
+
+                <div class="mt-2 flex gap-2">
+                    <p:commandButton value="Update" action="#{updateUserBean.update}"
+                                     styleClass="btn btn-primary">
+                        <p:confirm header="Confirm" message="Are you sure you want to update this user?" />
+                    </p:commandButton>
+                    <h:link value="Back" outcome="user-details" styleClass="btn btn-secondary">
+                        <f:param name="id" value="#{updateUserBean.id}" />
+                    </h:link>
+                </div>
+                <p:confirmDialog global="true">
+                    <p:commandButton value="Yes" type="button" styleClass="btn btn-primary btn-sm ui-confirmdialog-yes" />
+                    <p:commandButton value="No" type="button" styleClass="btn btn-secondary btn-sm ui-confirmdialog-no" />
+                </p:confirmDialog>
+            </h:form>
+        </div>
+    </ui:define>
+</ui:composition>

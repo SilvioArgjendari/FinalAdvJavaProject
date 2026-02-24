@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="http://xmlns.jcp.org/jsf/html"
+                xmlns:f="http://xmlns.jcp.org/jsf/core"
+                xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+                xmlns:p="http://primefaces.org/ui"
+                template="/WEB-INF/templates/layout.xhtml">
+
+    <ui:define name="title">#{bookDetailBean.book.title}</ui:define>
+
+    <ui:define name="content">
+        <f:metadata>
+            <f:viewParam name="bookId" value="#{bookDetailBean.bookId}" />
+            <f:viewAction action="#{bookDetailBean.init}" />
+        </f:metadata>
+
+        <h:form id="detailForm">
+            <h:messages globalOnly="true" styleClass="alert alert-info" />
+
+            <div class="card">
+                <div class="book-detail">
+                    <div class="book-cover">
+                        <h:graphicImage value="#{bookDetailBean.book.thumbnail}"
+                                        rendered="#{not empty bookDetailBean.book.thumbnail}" />
+                        <div class="no-cover" style="#{empty bookDetailBean.book.thumbnail ? '' : 'display:none'}">
+                            No Cover Available
+                        </div>
+                    </div>
+                    <div class="book-info">
+                        <h1>#{bookDetailBean.book.title}</h1>
+                        <dl class="book-meta">
+                            <dt>Author</dt>
+                            <dd>#{bookDetailBean.book.author}</dd>
+
+                            <dt>Publishing House</dt>
+                            <dd>#{bookDetailBean.book.publishingHouse}</dd>
+
+                            <dt>Publication Year</dt>
+                            <dd>#{bookDetailBean.book.publicationYear}</dd>
+
+                            <dt>Genre</dt>
+                            <dd>#{bookDetailBean.book.genre}</dd>
+
+                            <dt>Date Added</dt>
+                            <dd>#{bookDetailBean.book.dateAdded}</dd>
+
+                            <dt>Average Review</dt>
+                            <dd><span class="rating-value">#{bookDetailBean.averageReview}</span></dd>
+                        </dl>
+
+                        <h:panelGroup rendered="#{not empty bookDetailBean.book.synopsis}">
+                            <h3>Synopsis</h3>
+                            <p>#{bookDetailBean.book.synopsis}</p>
+                        </h:panelGroup>
+
+                        <div class="mt-2 flex gap-2">
+                            <h:link value="Back" outcome="index" styleClass="btn btn-secondary"
+                                    rendered="#{!userBean.isAdmin()}" />
+                            <h:link value="Back" outcome="admin/admin-panel" styleClass="btn btn-secondary"
+                                    rendered="#{userBean.isAdmin()}" />
+                            <h:link value="Update" outcome="book-update" styleClass="btn btn-primary"
+                                    rendered="#{userBean.isAdmin()}">
+                                <f:param name="bookId" value="#{bookDetailBean.bookId}" />
+                            </h:link>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Review Section -->
+            <div class="card">
+                <h2>Reviews</h2>
+
+                <!-- Add Review Form - shown when logged in and hasn't reviewed -->
+                <h:panelGroup rendered="#{userBean.hasCurrentUser() and !bookDetailBean.hasUserReviewed()}"
+                              styleClass="review-form">
+                    <h3>Add Your Review</h3>
+                    <div class="form-inline">
+                        <div class="form-group">
+                            <label>Rating</label>
+                            <h:selectOneMenu value="#{bookDetailBean.newReviewStar}" styleClass="form-control">
+                                <f:selectItem itemValue="1" itemLabel="1 Star" />
+                                <f:selectItem itemValue="2" itemLabel="2 Stars" />
+                                <f:selectItem itemValue="3" itemLabel="3 Stars" />
+                                <f:selectItem itemValue="4" itemLabel="4 Stars" />
+                                <f:selectItem itemValue="5" itemLabel="5 Stars" />
+                            </h:selectOneMenu>
+                        </div>
+                        <div class="form-group" style="flex:3;">
+                            <label>Comment</label>
+                            <h:inputTextarea value="#{bookDetailBean.newReviewComment}"
+                                             styleClass="form-control"
+                                             maxlength="255" />
+                        </div>
+                        <div class="form-group">
+                            <label>&#160;</label>
+                            <p:commandButton value="Submit Review"
+                                             action="#{bookDetailBean.addReview}"
+                                             update="detailForm"
+                                             styleClass="btn btn-success" />
+                        </div>
+                    </div>
+                </h:panelGroup>
+
+                <!-- Remove Review button - shown when logged in and has reviewed -->
+                <h:panelGroup rendered="#{userBean.hasCurrentUser() and bookDetailBean.hasUserReviewed()}"
+                              styleClass="review-form">
+                    <p class="alert alert-info">You have already reviewed this book.</p>
+                    <p:commandButton value="Remove My Review"
+                                     action="#{bookDetailBean.removeReview}"
+                                     update="detailForm"
+                                     styleClass="btn btn-danger btn-sm">
+                        <p:confirm header="Confirm" message="Remove your review?" />
+                    </p:commandButton>
+                    <p:confirmDialog global="true">
+                        <p:commandButton value="Yes" type="button" styleClass="btn btn-danger btn-sm ui-confirmdialog-yes" />
+                        <p:commandButton value="No" type="button" styleClass="btn btn-secondary btn-sm ui-confirmdialog-no" />
+                    </p:confirmDialog>
+                </h:panelGroup>
+
+                <!-- Review List -->
+                <div class="review-list mt-2">
+                    <p:dataTable value="#{bookDetailBean.book.reviewList}" var="review"
+                                 emptyMessage="No reviews yet. Be the first to review!"
+                                 rendered="#{bookDetailBean.book.reviewList != null}">
+                        <p:column headerText="Reviewer">
+                            #{review.user.name} #{review.user.surname}
+                        </p:column>
+                        <p:column headerText="Rating" width="100">
+                            <span class="rating-value">#{review.reviewStar}/5</span>
+                        </p:column>
+                        <p:column headerText="Comment">
+                            #{review.comment}
+                        </p:column>
+                    </p:dataTable>
+                </div>
+            </div>
+        </h:form>
+    </ui:define>
+</ui:composition>
