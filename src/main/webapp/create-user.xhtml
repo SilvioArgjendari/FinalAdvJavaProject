@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:f="jakarta.faces.core"
+                xmlns:ui="jakarta.faces.facelets"
+                xmlns:p="http://primefaces.org/ui"
+                template="/WEB-INF/templates/layout.xhtml">
+
+    <ui:define name="title">Create User</ui:define>
+
+    <ui:define name="content">
+        <div class="card" style="max-width: 600px; margin: 20px auto;">
+            <h2>Create New User</h2>
+            <h:form>
+                <div class="form-group">
+                    <label>Name</label>
+                    <h:inputText value="#{createUserBean.name}" required="true"
+                                 requiredMessage="Name must be provided!" styleClass="form-control" />
+                </div>
+                <div class="form-group">
+                    <label>Surname</label>
+                    <h:inputText value="#{createUserBean.surname}" required="true"
+                                 requiredMessage="Surname must be provided!" styleClass="form-control" />
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <h:inputText value="#{createUserBean.email}" required="true"
+                                 requiredMessage="Email must be provided!" styleClass="form-control" />
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <h:inputSecret value="#{createUserBean.password}" required="true"
+                                   requiredMessage="Password must be provided!" styleClass="form-control" />
+                </div>
+                <div class="form-group">
+                    <label>User Type</label>
+                    <h:selectOneMenu value="#{createUserBean.type}" required="true"
+                                     requiredMessage="User type must be provided!" styleClass="form-control">
+                        <f:selectItem itemValue="standard" itemLabel="Standard" />
+                        <f:selectItem itemValue="admin" itemLabel="Admin" />
+                    </h:selectOneMenu>
+                </div>
+
+                <div class="mt-2 flex gap-2">
+                    <p:commandButton value="Create" action="#{createUserBean.create}"
+                                     styleClass="btn btn-success">
+                        <p:confirm header="Confirm" message="Are you sure you want to create this user?" />
+                    </p:commandButton>
+                    <h:link value="Cancel" outcome="admin/admin-panel" styleClass="btn btn-secondary" />
+                </div>
+                <p:confirmDialog global="true">
+                    <p:commandButton value="Yes" type="button" styleClass="btn btn-success btn-sm ui-confirmdialog-yes" />
+                    <p:commandButton value="No" type="button" styleClass="btn btn-secondary btn-sm ui-confirmdialog-no" />
+                </p:confirmDialog>
+            </h:form>
+        </div>
+    </ui:define>
+</ui:composition>

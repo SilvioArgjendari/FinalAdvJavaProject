@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:f="jakarta.faces.core"
+                xmlns:ui="jakarta.faces.facelets"
+                xmlns:p="http://primefaces.org/ui"
+                template="/WEB-INF/templates/layout.xhtml">
+
+    <ui:define name="title">Create Book</ui:define>
+
+    <ui:define name="content">
+        <div class="card" style="max-width: 700px; margin: 20px auto;">
+            <h2>Create New Book</h2>
+            <h:form>
+                <div class="form-group">
+                    <label>Title</label>
+                    <h:inputText value="#{createBookBean.title}" required="true"
+                                 requiredMessage="Title must be provided!" styleClass="form-control" />
+                </div>
+                <div class="form-group">
+                    <label>Author</label>
+                    <h:inputText value="#{createBookBean.author}" required="true"
+                                 requiredMessage="Author must be provided!" styleClass="form-control" />
+                </div>
+                <div class="form-group">
+                    <label>Publishing House</label>
+                    <h:inputText value="#{createBookBean.publishingHouse}" required="true"
+                                 requiredMessage="Publishing House must be provided!" styleClass="form-control" />
+                </div>
+                <div class="form-group">
+                    <label>Publication Year</label>
+                    <h:inputText value="#{createBookBean.publicationYear}" required="true"
+                                 requiredMessage="Publication Year must be provided!" styleClass="form-control" />
+                </div>
+                <div class="form-group">
+                    <label>Genre</label>
+                    <h:selectOneMenu value="#{createBookBean.genre}" required="true"
+                                     requiredMessage="Genre must be provided!" styleClass="form-control">
+                        <f:selectItem itemValue="" itemLabel="-- Select Genre --" noSelectionOption="true" />
+                        <f:selectItems value="#{genreBean.genres}" />
+                    </h:selectOneMenu>
+                </div>
+                <div class="form-group">
+                    <label>Date Added</label>
+                    <h:inputText value="#{createBookBean.dateAdded}" required="true"
+                                 requiredMessage="Date Added must be provided!" styleClass="form-control" />
+                </div>
+                <div class="form-group">
+                    <label>Synopsis</label>
+                    <h:inputTextarea value="#{createBookBean.synopsis}" styleClass="form-control" />
+                </div>
+                <div class="form-group">
+                    <label>Thumbnail URL</label>
+                    <h:inputText value="#{createBookBean.thumbnail}" styleClass="form-control" />
+                </div>
+
+                <div class="mt-2 flex gap-2">
+                    <p:commandButton value="Create" action="#{createBookBean.create}"
+                                     styleClass="btn btn-success">
+                        <p:confirm header="Confirm" message="Are you sure you want to create this book?" />
+                    </p:commandButton>
+                    <h:link value="Cancel" outcome="admin/admin-panel" styleClass="btn btn-secondary" />
+                </div>
+                <p:confirmDialog global="true">
+                    <p:commandButton value="Yes" type="button" styleClass="btn btn-success btn-sm ui-confirmdialog-yes" />
+                    <p:commandButton value="No" type="button" styleClass="btn btn-secondary btn-sm ui-confirmdialog-no" />
+                </p:confirmDialog>
+            </h:form>
+        </div>
+    </ui:define>
+</ui:composition>

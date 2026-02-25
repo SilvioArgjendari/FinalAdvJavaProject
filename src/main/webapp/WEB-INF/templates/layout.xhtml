@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:ui="jakarta.faces.facelets"
+      xmlns:p="http://primefaces.org/ui">
+    <h:head>
+        <title><ui:insert name="title">Book Review App</ui:insert></title>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+        <h:outputStylesheet name="css/style.css" />
+    </h:head>
+    <h:body>
+        <nav class="navbar">
+            <div class="container">
+                <h:form id="navForm">
+                    <h:link value="BookReview" outcome="/index" styleClass="brand" />
+                </h:form>
+                <div class="nav-links">
+                    <h:form id="navLinksForm">
+                        <h:link value="Home" outcome="/index" />
+                        <h:commandLink value="My Reviews" action="/my-reviews?faces-redirect=true"
+                                       rendered="#{userBean.hasCurrentUser()}" />
+                        <h:link value="Admin Panel" outcome="/admin/admin-panel"
+                                rendered="#{userBean.isAdmin()}" />
+                        <h:link value="Profile" outcome="/profile"
+                                rendered="#{userBean.hasCurrentUser()}" />
+                        <h:link value="Log In" outcome="/login"
+                                rendered="#{!userBean.hasCurrentUser()}" />
+                        <h:commandLink value="Log Out" action="#{userBean.logout}"
+                                       rendered="#{userBean.hasCurrentUser()}" />
+                    </h:form>
+                    <h:panelGroup rendered="#{userBean.hasCurrentUser()}" styleClass="user-greeting">
+                        Welcome, #{userBean.currentUser.name}!
+                    </h:panelGroup>
+                </div>
+            </div>
+        </nav>
+
+        <div class="container content">
+            <ui:insert name="content">
+                <!-- Page content goes here -->
+            </ui:insert>
+        </div>
+
+        <footer class="footer">
+            <div class="container">
+                Book Review Application - Advanced Java Project
+            </div>
+        </footer>
+    </h:body>
+</html>
