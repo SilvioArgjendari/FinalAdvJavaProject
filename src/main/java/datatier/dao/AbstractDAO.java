@@ -4,7 +4,7 @@ import datatier.persistence.PersistenceUtil;
 import java.util.List;
 import java.util.logging.Level;
 import java.util.logging.Logger;
-import javax.persistence.EntityManager;
+import jakarta.persistence.EntityManager;
 
 public abstract class AbstractDAO<T> implements IDAO<T> {
 

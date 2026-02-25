@@ -4,9 +4,9 @@ import datatier.persistence.PersistenceUtil;
 import datatier.persistence.entities.User;
 import java.util.logging.Level;
 import java.util.logging.Logger;
-import javax.enterprise.context.ApplicationScoped;
-import javax.persistence.EntityManager;
-import javax.persistence.NoResultException;
+import jakarta.enterprise.context.ApplicationScoped;
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.NoResultException;
 import util.PasswordUtil;
 
 @ApplicationScoped

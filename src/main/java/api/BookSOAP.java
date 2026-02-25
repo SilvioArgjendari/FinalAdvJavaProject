@@ -5,10 +5,10 @@ import datatier.persistence.entities.Book;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
-import javax.inject.Inject;
-import javax.jws.WebService;
-import javax.jws.WebMethod;
-import javax.jws.WebParam;
+import jakarta.inject.Inject;
+import jakarta.jws.WebService;
+import jakarta.jws.WebMethod;
+import jakarta.jws.WebParam;
 
 @WebService(serviceName = "BookSOAP")
 public class BookSOAP {

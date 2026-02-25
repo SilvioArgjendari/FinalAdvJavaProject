@@ -3,8 +3,8 @@ package datatier.dao;
 import datatier.persistence.PersistenceUtil;
 import datatier.persistence.entities.Review;
 import java.util.List;
-import javax.enterprise.context.ApplicationScoped;
-import javax.persistence.EntityManager;
+import jakarta.enterprise.context.ApplicationScoped;
+import jakarta.persistence.EntityManager;
 
 @ApplicationScoped
 public class ReviewDAO extends AbstractDAO<Review> {

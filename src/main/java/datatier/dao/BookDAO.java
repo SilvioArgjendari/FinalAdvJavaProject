@@ -4,8 +4,8 @@ import datatier.persistence.PersistenceUtil;
 import datatier.persistence.entities.Book;
 import java.util.ArrayList;
 import java.util.List;
-import javax.enterprise.context.ApplicationScoped;
-import javax.persistence.EntityManager;
+import jakarta.enterprise.context.ApplicationScoped;
+import jakarta.persistence.EntityManager;
 
 @ApplicationScoped
 public class BookDAO extends AbstractDAO<Book> {

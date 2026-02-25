@@ -1,6 +1,6 @@
 # Book Review Application
 
-A web application for browsing, reviewing, and managing books. Built with JavaServer Faces (JSF) 2.3, CDI, JPA/EclipseLink, PrimeFaces, and MySQL.
+A web application for browsing, reviewing, and managing books. Built with Jakarta Faces 4.0 (Mojarra), CDI (Weld 5), JPA/EclipseLink 4.0, PrimeFaces 12, and MySQL, deployed on Apache Tomcat 11.
 
 ## Features
 
@@ -15,20 +15,20 @@ A web application for browsing, reviewing, and managing books. Built with JavaSe
 
 | Layer | Technology |
 |---|---|
-| View | JSF 2.3 (Mojarra), Facelets, PrimeFaces 12 |
-| CDI | Weld 3.1 (on Tomcat) |
-| Persistence | JPA 2.2, EclipseLink 2.7 |
+| View | Jakarta Faces 4.0 (Mojarra), Facelets, PrimeFaces 12 |
+| CDI | Weld 5.1 (on Tomcat) |
+| Persistence | JPA 3.1, EclipseLink 4.0 |
 | Database | MySQL 8.0 |
 | Security | BCrypt (jBCrypt 0.4) |
-| Build | Maven, Java 11 |
-| Server | Apache Tomcat 9+ |
+| Build | Maven, Java 17 |
+| Server | Apache Tomcat 11 |
 
 ## Prerequisites
 
-- Java 11+
+- Java 17+
 - Maven 3.6+
 - MySQL 8.0+
-- Apache Tomcat 9+
+- Apache Tomcat 11+
 
 ## Database Setup
 
@@ -84,6 +84,12 @@ INSERT INTO users (name, surname, email, password, type)
 VALUES ('Admin', 'User', 'admin@example.com', 'admin123', 'admin');
 ```
 
+4. **(Optional)** Load sample data — 5 users, 15 books, and 27 reviews:
+
+```bash
+mysql -u root -proot advjava_project < seed.sql
+```
+
 > **Note:** Newly created users via the app will have BCrypt-hashed passwords. Existing plain-text passwords still work (the app auto-detects the format).
 
 ## Build & Deploy
@@ -98,17 +104,29 @@ mvn clean package
 
 Deploy `target/FinalAdvJavaProject.war` to Tomcat's `webapps/` directory.
 
-The application will be available at: `http://localhost:8080/FinalAdvJavaProject/faces/index.xhtml`
+The application will be available at: `http://localhost:8080/FinalAdvJavaProject/index.xhtml`
+
+## Development with IntelliJ IDEA
+
+IntelliJ IDEA Ultimate has built-in Tomcat support for running and debugging the project directly:
+
+1. **Run > Edit Configurations > + > Tomcat Server > Local**
+2. **Server tab** — set **Application server** to your Tomcat 11 installation (macOS example: /opt/homebrew/Cellar/tomcat/11.0.18/libexec/)
+3. **Deployment tab** — click **+** > **Artifact** > select **FinalAdvJavaProject:war exploded**, set application context to `/FinalAdvJavaProject`
+4. **Server tab** — set **On 'Update' action** to **Update classes and resources** for hot reload
+5. Click **Run** or **Debug** to launch with full debugger support (breakpoints, variable inspection, etc.)
+
+> **Note:** Tomcat run configurations require IntelliJ IDEA **Ultimate** edition.
 
 ## Configuration
 
 Database connection is configured in `src/main/resources/META-INF/persistence.xml`:
 
 ```xml
-<property name="javax.persistence.jdbc.url"
+<property name="jakarta.persistence.jdbc.url"
           value="jdbc:mysql://localhost:3306/advjava_project?serverTimezone=UTC"/>
-<property name="javax.persistence.jdbc.user" value="root"/>
-<property name="javax.persistence.jdbc.password" value="root"/>
+<property name="jakarta.persistence.jdbc.user" value="root"/>
+<property name="jakarta.persistence.jdbc.password" value="root"/>
 ```
 
 ## Project Structure
